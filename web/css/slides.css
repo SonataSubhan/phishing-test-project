@@ -36,6 +36,8 @@ body { display: flex; flex-direction: column; overflow: hidden; }
 
 .controls { border-top: 1px solid var(--border); background: var(--surface); }
 .controls-inner { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
+.ctrl-right { display: flex; align-items: center; gap: 10px; }
+#fs { background: var(--accent); color: #fff; border-color: var(--accent); }
 .controls button { font: 600 14px var(--font); padding: 6px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer; }
 .controls button:disabled { opacity: 0.4; cursor: default; }
 .progress { height: 3px; background: var(--border); }

@@ -19,12 +19,29 @@ function show(i) {
 prev.addEventListener("click", () => show(current - 1));
 next.addEventListener("click", () => show(current + 1));
 
+const fs = document.getElementById("fs");
+
+function toggleFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen?.();
+  } else {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  }
+}
+
+if (fs) {
+  fs.addEventListener("click", toggleFullscreen);
+  document.addEventListener("fullscreenchange", () => {
+    fs.textContent = document.fullscreenElement ? "⤢ Exit" : "⛶ Fullscreen";
+  });
+}
+
 document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(current + 1); }
   if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(current - 1); }
   if (e.key === "Home") show(0);
   if (e.key === "End") show(slides.length - 1);
-  if (e.key === "f") document.documentElement.requestFullscreen?.().catch(() => {});
+  if (e.key === "f" || e.key === "F") toggleFullscreen();
 });
 
 const start = parseInt(location.hash.slice(1), 10);
